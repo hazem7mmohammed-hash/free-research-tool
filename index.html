@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your own viral-video finder for $0 · @pierre.create</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono&family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+<style>
+/* B v2 · LAB, from the covers */
+.C{--ink:#1d1a1e;--mut:#6f6a71;--line:#e0dce1;--bg:#ebe7eb;--acc:#e3366f;background:var(--bg);color:var(--ink);font-family:"Source Serif 4",Georgia,serif}
+.C .hero{padding:0;background:linear-gradient(90deg,#ef3f79 0%,#e85a8c 16%,#de7ea6 34%,#d990b6 48%,#ddb3cb 64%,#e5d6e0 80%,#ebe7eb 100%);color:#fff;position:relative;overflow:hidden}
+.C .bar{padding:16px 20px 0;border:0}
+.C .lab{font:600 11px "Source Serif 4",Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#fff}
+.C .kw{font:600 11px "Source Serif 4",Georgia,serif;letter-spacing:.16em;color:var(--ink);background:rgba(255,255,255,.75);border-radius:6px;padding:5px 9px}
+.C .hgrid{display:grid;grid-template-columns:1fr 146px;gap:4px;align-items:center;padding:22px 0 26px 20px;min-height:240px}
+.C .eyebrow{padding:0;font:600 11px "Source Serif 4",Georgia,serif;letter-spacing:.18em;color:rgba(255,255,255,.92)}
+.C h1{margin-top:12px;width:122%;transform:scaleX(.82);transform-origin:0 50%;font:500 37px/.94 "Playfair Display",Georgia,serif;text-transform:uppercase;letter-spacing:-.005em;color:#fbf6f7;-webkit-text-stroke:.7px #fbf6f7;text-shadow:0 0 18px rgba(255,255,255,.55),0 0 3px rgba(255,255,255,.5)}
+.C .card{width:172px;max-width:none;margin-right:-34px;justify-self:end;filter:drop-shadow(0 4px 6px rgba(60,20,40,.08))}
+.C .htxt{min-width:0}.col{min-width:0}.C{max-width:100%}
+.C .intro{padding:22px 20px 6px}
+.C .lede{font-size:16.5px;line-height:1.5;color:var(--ink);margin:0}
+.C .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:20px;border-top:1px solid #d6d1d7;border-bottom:1px solid #d6d1d7}
+.C .stats div{padding:14px 0 12px;background:none}
+.C .stats div+div{border-left:1px solid #d6d1d7;padding-left:14px}
+.C .stats b{font:500 40px/1 "Playfair Display",Georgia,serif;color:var(--ink)}
+.C .stats span{display:block;margin-top:6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.C .blk{padding:26px 20px 4px}
+.C .blk h2{display:flex;align-items:baseline;gap:12px;font:600 11px "Source Serif 4",Georgia,serif;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
+.C .blk h2::after{content:"";flex:1;height:1px;background:#d6d1d7;transform:translateY(-3px)}
+.C .blk h2 i{font:500 22px/1 "Playfair Display",Georgia,serif;color:var(--acc);letter-spacing:0}
+.C .fcard,.C .rh,.C .dl,.C .prompt{background:#fff;border-radius:16px;border:1px solid rgba(40,20,35,.06);box-shadow:0 1px 2px rgba(40,20,35,.04),0 14px 30px -18px rgba(70,25,50,.28)}
+.C .fcard{padding:12px;gap:16px}
+.C .thumb{border-radius:10px}.C .play{background:#fff;color:var(--ink);border-radius:50%;font-size:11px}
+.C .mult{background:rgba(20,16,20,.72);color:#fff;border-radius:6px;font-size:11.5px}
+.C .chip{background:#f3f1f3;color:#4a454b;border-radius:6px;font-weight:500}.C .chip.z{background:#fdeaf1;color:#b8264b}
+.C h3{font:500 25px/1.1 "Playfair Display",Georgia,serif;letter-spacing:-.01em;margin:10px 0 6px!important}
+.C .fbody p{color:var(--mut)}
+.C .hook{background:#f7f5f7;border-left:2px solid var(--acc);border-radius:4px 8px 8px 4px}.C .hook span{color:var(--acc)}
+.C .btn{background:var(--ink);color:#fff;border-radius:10px;font-weight:600}
+.C .ghost{color:var(--ink);border:1px solid var(--line);border-radius:8px;font-weight:500}
+.C .rh{padding:14px 12px;margin-bottom:10px}.C .rh .n{font:500 20px/1 "Playfair Display",Georgia,serif;color:#b3adb4}
+.C .rh b{font-weight:600;line-height:1.35}.C .rh small{color:var(--mut);margin-top:4px;display:block}
+.C .dl .ico{background:linear-gradient(90deg,#ef3f79,#d990b6);border-radius:10px}.C .dl small{color:var(--mut)}
+.C .prompt{overflow:hidden}.C .prompt .ph{border-bottom:1px solid #efecef;color:var(--mut);font-weight:600;letter-spacing:.14em}.C .prompt pre{color:var(--ink);background:#fbfafb}
+.C .ft{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px;padding:18px 20px 24px;border-top:1px solid #d6d1d7;color:var(--mut)}.C .ft a{color:var(--ink);font-weight:600;text-decoration:none}
+@media(min-width:861px){.C .hgrid{grid-template-columns:1fr 170px;min-height:290px}.C h1{font-size:46px}.C .card{width:210px}}
+@media(max-width:380px){.C h1{font-size:33px}.C .hgrid{grid-template-columns:1fr 124px}.C .card{width:148px}}
+.C .dl .btn{padding:10px 14px}
+
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#ebe7eb;color:#1d1a1e;font:400 16px/1.6 "Source Serif 4",Georgia,serif}
+.pg h1,.pg h2,.pg h3{margin:0}.pg button{cursor:pointer}
+.C a{color:var(--ink);text-decoration-color:var(--acc);text-underline-offset:3px;overflow-wrap:anywhere}
+.C b{font-weight:600}
+.C code{background:#f3f1f3;border:1px solid var(--line);border-radius:4px;padding:0 5px;font:13px "Geist Mono",ui-monospace,monospace;word-break:break-word}
+/* shared Lab skeleton (same as the style tile) */
+.bar{display:flex;justify-content:space-between;align-items:center}
+.eyebrow{display:inline-block;text-transform:uppercase}
+.stats b{display:block}
+.chip{display:inline-block;font-size:11.5px;padding:3px 9px;white-space:nowrap}
+.btn{font:600 14px "Source Serif 4",Georgia,serif;padding:11px 16px;border:0;min-height:44px}
+.ghost{font:500 13px "Source Serif 4",Georgia,serif;padding:8px 12px;background:none;min-height:36px}
+.prompt .ph{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 8px 8px 14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.prompt pre{margin:0;padding:14px;white-space:pre-wrap;word-break:break-word;font:14px/1.55 "Geist Mono",ui-monospace,monospace}
+.C .prompt{margin:12px 0;box-shadow:none}
+.C .ghost{background:#fff}
+.C .cbtn.ok,.C .ghost.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* layout */
+.C .hero .bar,.C .hero .hgrid{max-width:940px;margin-left:auto;margin-right:auto}
+.sw-wrap{max-width:900px;margin:0 auto}
+.C .intro{padding-top:26px}
+.sw-facts{margin:0;border-bottom:1px solid #d6d1d7}
+.sw-facts div:first-child{border-top:0}
+.sw-facts div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:10px 0;border-top:1px solid #d6d1d7;font-size:15px}
+.sw-facts span,.sw-lbl{font:600 11px/1.6 "Source Serif 4",Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.sw-lbl.acc{color:var(--acc)}
+.sw-why,.sw-formula,.sw-settings,.sw-ex,.sw-src{background:#fff;border:1px solid var(--line);border-radius:16px}
+.sw-small{font-size:14px;color:var(--mut)}
+.sw-blk p{margin:10px 0}
+/* steps */
+.sw-step{scroll-margin-top:10px}
+.sw-sh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.C .sw-sh h3{font-size:28px;margin:0 0 8px!important}
+.sw-done{flex:none;margin-top:2px}
+.sw-done.on::before{content:"✓ "}
+.sw-body>p{margin:10px 0}
+.sw-ticks{list-style:none;padding:0;margin:10px 0}
+.sw-ticks li{position:relative;padding:7px 0 7px 18px;border-top:1px solid #dcd7dc}
+.sw-ticks li:last-child{border-bottom:1px solid #dcd7dc}
+.sw-ticks li::before{content:"–";position:absolute;left:1px;top:7px;color:var(--mut)}
+.sw-do{padding-left:26px;margin:10px 0}
+.sw-do li{margin:6px 0;padding-left:4px}
+.sw-do li::marker{font:500 15px "Playfair Display",Georgia,serif;color:var(--mut)}
+.sw-note{border-left:2px solid #c9c3ca;padding:2px 0 2px 12px;color:var(--mut);font-size:15px}
+.sw-formula{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;margin:12px 0}
+.sw-formula b{font:500 19px/1.3 "Playfair Display",Georgia,serif}
+.sw-why{border-left:2px solid var(--acc);border-radius:4px 16px 16px 4px;padding:12px 16px;margin:14px 0;font-size:15px}
+.sw-why p{margin:6px 0}
+/* download card (lab2 .dl look, layout here) */
+.sw-dl{display:flex;align-items:center;gap:12px;padding:12px;margin:4px 0 12px}
+.sw-dl .ico{flex:none;width:42px;height:42px;display:flex;align-items:center;justify-content:center}
+.sw-dlt{flex:1;min-width:0}.sw-dlt b{display:block;overflow-wrap:anywhere}.sw-dlt small{display:block;font-size:13px}
+.sw-dl .btn{text-decoration:none;color:#fff;display:inline-flex;align-items:center}
+/* cost rows */
+.sw-settings{overflow:hidden;margin:10px 0}
+.sw-settings div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid #efecef;font-size:14.5px}
+.sw-settings div:first-child{border-top:0}
+.sw-settings span{color:var(--mut)}
+.sw-settings b{text-align:right}
+/* tables */
+.sw-tw{overflow-x:auto;margin:8px 0;-webkit-overflow-scrolling:touch;max-width:100%}
+.C table{border-collapse:collapse;width:100%;font-size:13.5px}
+.C th,.C td{border-bottom:1px solid #e3dfe3;padding:7px 8px;text-align:left;vertical-align:top}
+.C th{font:600 10.5px "Source Serif 4",Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);white-space:nowrap;border-bottom-color:#cfc9cf}
+.C td.m{font-weight:600;white-space:nowrap;color:var(--ink)}
+.C td.cap{min-width:220px;font-size:13px}
+#example table{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;border-collapse:separate;border-spacing:0}
+#example tr:last-child td{border-bottom:0}
+.sw-swipe{display:none;font-size:12px;color:var(--mut);margin:6px 0 0}
+@media(max-width:620px){.sw-swipe{display:block}}
+/* FAQ accordion */
+.sw-ex{margin:10px 0;overflow:hidden}
+.sw-ex summary{cursor:pointer;list-style:none;display:flex;align-items:center;padding:12px 44px 12px 14px;position:relative;min-height:48px}
+.sw-ex summary::-webkit-details-marker{display:none}
+.sw-ex .t{font:500 18px/1.25 "Playfair Display",Georgia,serif}
+.sw-pm{position:absolute;right:14px;top:50%;width:22px;height:22px;margin-top:-11px;border:1px solid var(--line);border-radius:50%}
+.sw-pm::before,.sw-pm::after{content:"";position:absolute;left:5px;right:5px;top:10px;height:1.5px;background:var(--ink)}
+.sw-pm::after{transform:rotate(90deg);transition:transform .2s}
+.sw-ex[open] .sw-pm::after{transform:rotate(0)}
+.sw-exb{padding:0 14px 4px;border-top:1px solid #efecef;font-size:15px}
+/* comparison, sources, end */
+.sw-cmp-t{font:500 26px/1.15 "Playfair Display",Georgia,serif;margin:0 0 4px}
+.sw-cmp table{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;border-collapse:separate;border-spacing:0}
+.sw-cmp td:first-child{font-weight:600;white-space:nowrap}
+.sw-cmp th:nth-child(3){color:var(--acc)}
+.sw-cmp td:nth-child(3){background:#fbfafb}
+.sw-cmp tr:last-child td{border-bottom:0}
+@media(max-width:620px){
+ .sw-cmp table,.sw-cmp tbody,.sw-cmp tr,.sw-cmp td{display:block;width:100%}
+ .sw-cmp table{background:none;border:0}
+ .sw-cmp thead{display:none}
+ .sw-cmp tr{margin:0 0 10px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+ .sw-cmp td{border:0;padding:6px 12px}
+ .sw-cmp td:first-child{font:500 18px "Playfair Display",Georgia,serif;padding-top:10px;white-space:normal}
+ .sw-cmp td:nth-child(2)::before{content:"Paid tools: ";color:var(--mut)}
+ .sw-cmp td:nth-child(3){background:none;padding-bottom:10px}
+ .sw-cmp td:nth-child(3)::before{content:"Free version: ";color:var(--acc);font-weight:600}
+}
+.sw-src{padding:12px 16px;font-size:13px;color:var(--mut);word-break:break-word}
+.sw-src p{margin:4px 0 0}.sw-src a{color:var(--mut)}
+.sw-end{text-align:center;padding:34px 20px 8px}
+.sw-end .made{font:500 30px/1.1 "Playfair Display",Georgia,serif;text-transform:uppercase;letter-spacing:.01em}
+.sw-end .cta{display:inline-block;margin:16px 0 6px;text-decoration:none;color:#fff}
+.sw-end p{color:var(--mut);margin:4px 0}
+.C .ft{max-width:900px;margin-left:auto;margin-right:auto}
+@media(max-width:480px){.C .sw-sh h3{font-size:24px}.sw-sh{flex-direction:column;gap:4px}.sw-done{margin:0 0 4px}.sw-dl{flex-wrap:wrap}.sw-dl .btn{width:100%;justify-content:center}.sw-settings div{flex-direction:column;align-items:flex-start;gap:2px}.sw-settings b{text-align:left}}
+</style></head>
+<body><div class="pg C">
+<header class="hero">
+<nav class="bar"><span class="lab">Pierre's Content Lab</span><span class="kw">SOFTWARE</span></nav>
+<div class="hgrid">
+<div class="htxt"><span class="eyebrow">You commented “SOFTWARE”</span>
+<h1><span>Your own viral&#8209;video finder for&nbsp;$0</span></h1></div>
+<img class="card" src="img/card_pen.png" alt="">
+</div>
+</header>
+
+<div class="sw-wrap">
+<div class="intro">
+<p class="lede">The paid research tools charge $49 to $499 a month to show you which videos blew up in your niche. This does the same core job inside Claude, on your own free accounts, in about 10 minutes.</p>
+<div class="stats"><div><b>$0</b><span>on free plans</span></div><div><b>3</b><span>steps, no code</span></div><div><b>10</b><span>min to set up</span></div></div>
+<div class="sw-facts">
+<div><span>It does</span><p style="margin:0">Finds every Reel that did far more views than its account usually gets (an outlier), ranks them, and keeps them in your own database so you can refresh every week.</p></div>
+<div><span>You need</span><p style="margin:0">A Claude account (the free plan works), a free Apify account (no card, $5 free credit every month), a free Supabase account. About 10 minutes.</p></div>
+<div><span>It costs</span><p style="margin:0">$0. A run uses well under $1 of Apify's free monthly credit.</p></div>
+</div>
+</div>
+
+<section class="blk" id="outlier"><h2>What counts as an outlier</h2>
+<div class="sw-formula"><b>multiple = Reel views ÷ the account's median views</b><span class="chip z">3× = three times its normal</span></div>
+<p class="sw-small" style="margin:0">The median is taken over the account's last 30 Reels, skipping the 2 newest (they're still growing). Median, not average: one viral hit doesn't move it.</p>
+</section>
+
+<section class="blk sw-step" id="s1"><h2><i>01</i>Step 1 · 2 min</h2><div class="sw-sh"><h3>Install the skill</h3><button class="ghost sw-done" type="button" data-s="s1">Mark as done</button></div><div class="sw-body">
+<div class="dl sw-dl"><div class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></div><div class="sw-dlt"><b>viral-finder-setup.zip</b><small>Claude skill · don't unzip it</small></div>
+<a class="btn" href="viral-finder-setup.zip" download>Download</a></div>
+<ol class="sw-do">
+<li>In claude.ai open <b>Settings → Capabilities</b> and turn ON <b>Code execution and file creation</b> (in the newer layout it's called <b>Create and edit files</b>). Skills need it.</li>
+<li>Go to <b>Customize → Skills</b> (<a href="https://claude.ai/customize/skills" target="_blank" rel="noopener">claude.ai/customize/skills</a>) → <b>+</b> → <b>Upload a skill</b> → pick the zip.</li>
+<li>Check that its toggle is <b>on</b>.</li>
+</ol>
+<p class="sw-small"><a href="skill/SKILL.md" target="_blank" rel="noopener">Read what the skill does</a> (plain text, the same file Claude reads).</p>
+</div></section><section class="blk sw-step" id="s2"><h2><i>02</i>Step 2 · 5 min</h2><div class="sw-sh"><h3>Connect Apify and Supabase</h3><button class="ghost sw-done" type="button" data-s="s2">Mark as done</button></div><div class="sw-body">
+<p><b>First, create the 2 free accounts:</b></p>
+<ul class="sw-ticks">
+<li><b>Apify</b>: <a href="https://console.apify.com/sign-up" target="_blank" rel="noopener">console.apify.com/sign-up</a>. No credit card. $5 of free usage every month.</li>
+<li><b>Supabase</b>: <a href="https://supabase.com/dashboard/sign-up" target="_blank" rel="noopener">supabase.com/dashboard/sign-up</a>. Free plan. If it asks you to create a project, call it <code>viral-finder</code>, any region. You don't need to save the database password.</li>
+</ul>
+<p><b>Then connect them to Claude:</b></p>
+<ol class="sw-do">
+<li>In claude.ai go to <b>Customize → Connectors</b> (<a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">claude.ai/customize/connectors</a>) and open the <b>Discover</b> tab (or click <b>+</b>).</li>
+<li>Search <b>Apify</b>, pick the entry labeled <b>Plugin</b> (not "Desktop extension") → <b>Add</b> → <b>Connect</b>. If a dialog shows the server URL, keep it: <b>Continue</b> → <b>Add</b>. Sign in to Apify → <b>Allow access</b>. A warning about a "dynamically registered" app is normal.</li>
+<li>Search <b>Supabase</b> → <b>Connect</b> → sign in → pick your organization → allow.</li>
+<li>Back in Connectors, both should show as connected.</li>
+</ol>
+<p class="sw-small">Directory pages: <a href="https://claude.com/connectors/apify" target="_blank" rel="noopener">Apify connector</a> · <a href="https://claude.com/connectors/supabase" target="_blank" rel="noopener">Supabase connector</a></p>
+<div class="sw-why"><span class="sw-lbl acc">Apify not in the list?</span>
+<p>Click <b>+ Add → Add custom connector</b>, paste the URL below → <b>Continue</b> → <b>Add</b>, then sign in to Apify. Free Claude plans allow one custom connector: this is it.</p></div>
+<div class="prompt cb"><div class="ph"><span>Custom connector URL</span><button class="ghost cbtn" type="button">Copy</button></div><pre>https://mcp.apify.com</pre></div>
+<p class="sw-note">No API key to copy anywhere: both connectors sign you in with your own account.</p>
+</div></section><section class="blk sw-step" id="s3"><h2><i>03</i>Step 3 · 3 min + scrape time</h2><div class="sw-sh"><h3>Run it</h3><button class="ghost sw-done" type="button" data-s="s3">Mark as done</button></div><div class="sw-body">
+<p>Open a <b>new chat</b> and paste:</p>
+<div class="prompt cb"><div class="ph"><span>Paste in a new chat</span><button class="ghost cbtn" type="button">Copy</button></div><pre>Use the viral-finder-setup skill</pre></div>
+<ol class="sw-do">
+<li>Claude asks 2 things: <b>your niche in one line</b>, and <b>5 to 15 Instagram accounts</b> of competitors. It can suggest some: open each one to check it exists, AI makes handles up.</li>
+<li>Before scraping, it tells you the cost and waits for your OK. Example: 10 accounts × 24 Reels = 240 Reels, about <b>$0.63</b> of your free $5. Every run is capped at <b>$1</b>.</li>
+<li>Then it does the rest: it creates 2 small tables in your Supabase (in their own <code>viral_finder</code> schema, nothing else touched), scrapes the Reels with Apify's Instagram Reel Scraper, loads them, and answers with your <b>top 10 outliers</b>: account, views, × its median, link, hook line.</li>
+</ol>
+<p class="sw-note">The first time, Claude asks permission for each tool: click <b>Allow</b>. <b>Always allow</b> for these two connectors saves clicks.</p>
+<p><b>Every week:</b> new chat, say <b>refresh my outliers</b>. Same skill, only new Reels, about $0.20 to $0.40.</p>
+<div class="prompt cb"><div class="ph"><span>Every week · new chat</span><button class="ghost cbtn" type="button">Copy</button></div><pre>refresh my outliers</pre></div>
+</div></section>
+<section class="blk" id="example"><h2>Example output (real test run, 9 Dec 2026)</h2><p class="sw-small" style="margin:0 0 6px">Niche: Fitness coaches for busy executives · 10 accounts · 240 Reels. What Claude answers at the end of step 3.</p><p class="sw-swipe">↔ Swipe the table</p><div class="sw-tw"><table><thead><tr><th>#</th><th>Account</th><th>Views</th><th>Median</th><th>Multiple</th><th>Hook</th></tr></thead><tbody><tr><td>1</td><td>@curtishigh</td><td>222,150</td><td>1,573</td><td class='m'>141.2×</td><td class='cap'><a href="https://www.instagram.com/reel/DgdfrCOo-cp/" target="_blank" rel="noopener">Station bench marks at Hyrox!!</a></td></tr><tr><td>2</td><td>@tyler.hupka</td><td>865,380</td><td>6,235</td><td class='m'>138.8×</td><td class='cap'><a href="https://www.instagram.com/reel/DgqhnXpSyZm/" target="_blank" rel="noopener">Does he know ball??</a></td></tr><tr><td>3</td><td>@curtishigh</td><td>134,215</td><td>1,573</td><td class='m'>85.3×</td><td class='cap'><a href="https://www.instagram.com/reel/DfjUi0ANix2/" target="_blank" rel="noopener">🔥 STICKY KOREAN BEEF! 🇰🇷🥩</a></td></tr><tr><td>4</td><td>@zanegriggsfitness</td><td>73,113</td><td>1,052</td><td class='m'>69.5×</td><td class='cap'><a href="https://www.instagram.com/reel/Df20QtUzdfw/" target="_blank" rel="noopener">Not all heroes are saving people from the ocean… some are helping you live…</a></td></tr><tr><td>5</td><td>@thefitover40man</td><td>291,978</td><td>7,335</td><td class='m'>39.8×</td><td class='cap'><a href="https://www.instagram.com/reel/DgXnk_ro7QJ/" target="_blank" rel="noopener">Two eggs and a black coffee is not a breakfast. It is 12 grams of protein and…</a></td></tr><tr><td>6</td><td>@clutchceo</td><td>451,483</td><td>19,364</td><td class='m'>23.3×</td><td class='cap'><a href="https://www.instagram.com/reel/DgVg1bgpV5j/" target="_blank" rel="noopener">Video Cred: @eyes__in__</a></td></tr><tr><td>7</td><td>@erikzapatafitness</td><td>49,060</td><td>2,191</td><td class='m'>22.4×</td><td class='cap'><a href="https://www.instagram.com/reel/DfFigHPhD4W/" target="_blank" rel="noopener">Got a &quot;Dad Bod&quot; and ready to build muscle, get lean and get in the best shape…</a></td></tr><tr><td>8</td><td>@clutchceo</td><td>428,670</td><td>19,364</td><td class='m'>22.1×</td><td class='cap'><a href="https://www.instagram.com/reel/Dga69UgJ0Am/" target="_blank" rel="noopener">➡️ DM ‘CLUTCH’ if you’re ready to transform your health in the next 90 days 🔥</a></td></tr><tr><td>9</td><td>@darrenliufitness</td><td>123,145</td><td>7,975</td><td class='m'>15.4×</td><td class='cap'><a href="https://www.instagram.com/reel/DgTvkFRPh3K/" target="_blank" rel="noopener">Ungrateful little…. 😉 Sunday’s are for #girldad stories</a></td></tr><tr><td>10</td><td>@clutchceo</td><td>273,720</td><td>19,364</td><td class='m'>14.1×</td><td class='cap'><a href="https://www.instagram.com/reel/DfnGDL5JrIs/" target="_blank" rel="noopener">➡️ DM ‘CLUTCH’ if you’re a busy executive ready to lose 10-30 lbs without…</a></td></tr></tbody></table></div></section>
+
+<section class="blk" id="cost"><h2>What it costs</h2>
+<div class="sw-settings sw-cost">
+<div><span>Claude</span><b>$0 · free plan</b></div>
+<div><span>Apify</span><b>under $1 first run · ~$0.30 a week</b></div>
+<div><span>Supabase</span><b>$0 · free plan</b></div>
+</div>
+<ul class="sw-ticks">
+<li><b>Claude:</b> the free plan works. A long first run can hit the free plan's message limit: if it stops, say <b>continue</b>.</li>
+<li><b>Apify:</b> the Reel Scraper costs <b>$2.60 per 1,000 Reels</b> on the free plan (+$0.001 per run). So the first run is under $1 and a weekly refresh about $0.30. Your $5 free credit covers several months.</li>
+<li><b>Supabase:</b> free plan, 2 free projects. A free project pauses after 7 days with no activity: your weekly refresh keeps it awake, and Claude can restore it if it paused.</li>
+</ul>
+</section>
+
+<section class="blk" id="faq"><h2>FAQ</h2>
+<details class="sw-ex"><summary><span class="t">One of my accounts is private or returns nothing</span><span class="sw-pm" aria-hidden="true"></span></summary><div class="sw-exb"><p>Private accounts can't be scraped. Claude tells you which handles returned 0 Reels. Swap them for public ones and say <b>refresh my outliers</b>.</p></div></details><details class="sw-ex"><summary><span class="t">How do I check my Apify credit?</span><span class="sw-pm" aria-hidden="true"></span></summary><div class="sw-exb"><p><a href="https://console.apify.com" target="_blank" rel="noopener">console.apify.com</a> → <b>Billing</b> (Usage). The skill caps each run at $1. With no card on file, Apify stops at your free credit: you're never charged.</p></div></details><details class="sw-ex"><summary><span class="t">How often should I run it?</span><span class="sw-pm" aria-hidden="true"></span></summary><div class="sw-exb"><p>Once a week. Say <b>refresh my outliers</b> in a new chat. It re-scrapes the latest Reels, updates the views, and shows what's new.</p></div></details><details class="sw-ex"><summary><span class="t">Can I add or remove accounts?</span><span class="sw-pm" aria-hidden="true"></span></summary><div class="sw-exb"><p>Yes: <b>add @handle to my outliers</b> or <b>stop tracking @handle</b>, then refresh.</p></div></details><details class="sw-ex"><summary><span class="t">Where is my data?</span><span class="sw-pm" aria-hidden="true"></span></summary><div class="sw-exb"><p>In your own Supabase project, schema <code>viral_finder</code> (tables <code>accounts</code> and <code>reels</code>). In Supabase open <b>Table Editor</b> and switch the schema dropdown to <code>viral_finder</code>. To delete everything, ask Claude to drop the <code>viral_finder</code> schema.</p></div></details><details class="sw-ex"><summary><span class="t">Does it touch anything else in my Supabase?</span><span class="sw-pm" aria-hidden="true"></span></summary><div class="sw-exb"><p>No. It only creates its own schema. It never edits other tables.</p></div></details><details class="sw-ex"><summary><span class="t">Claude says it can&#x27;t find Apify or Supabase tools</span><span class="sw-pm" aria-hidden="true"></span></summary><div class="sw-exb"><p>In the chat, click <b>+ → Connectors</b> and check both are on. In <b>Customize → Connectors</b> they must show as connected.</p></div></details><details class="sw-ex"><summary><span class="t">Do I need to pay for Claude?</span><span class="sw-pm" aria-hidden="true"></span></summary><div class="sw-exb"><p>No. Skills and connectors work on the free plan. Pro just gives you more messages.</p></div></details><details class="sw-ex"><summary><span class="t">Why is a hook sometimes a &quot;DM me&quot; line?</span><span class="sw-pm" aria-hidden="true"></span></summary><div class="sw-exb"><p>The hook column is the first line of the caption, the closest thing to the hook that Instagram gives as text. Some creators open their caption with a call to action instead. The real hook is in the first 2 seconds of the video: open the link and watch.</p></div></details><details class="sw-ex"><summary><span class="t">What do I do with the outliers?</span><span class="sw-pm" aria-hidden="true"></span></summary><div class="sw-exb"><p>Open the top ones, study the hook and the structure, and remake the idea for your audience. The structure-breakdown lesson shows you how.</p></div></details>
+</section>
+
+<section class="blk sw-cmp" id="compare"><h2>Compare</h2>
+<p class="sw-cmp-t">The paid research tools vs your free version</p>
+<p class="sw-small" style="margin:0 0 10px">Honest version: same logic, not the same comfort.</p>
+<div class="sw-tw"><table><thead><tr><th></th><th>Paid research tools</th><th>Your free version</th></tr></thead><tbody><tr><td>Price</td><td>$49 to $499 / month</td><td>$0</td></tr><tr><td>Outlier ranking</td><td>Yes</td><td>Yes</td></tr><tr><td>Your own database</td><td>No</td><td>Yes, in your Supabase</td></tr><tr><td>Weekly refresh</td><td>Automatic</td><td>One sentence to Claude</td></tr><tr><td>Interface</td><td>A polished app</td><td>A chat + a table</td></tr></tbody></table></div>
+</section>
+
+<section class="blk"><div class="sw-src"><span class="sw-lbl">Sources · checked 9 Dec 2026</span>
+<p><a href="https://apify.com/apify/instagram-reel-scraper" target="_blank" rel="noopener">Apify Instagram Reel Scraper pricing</a> (pay per event, $2.60 / 1,000 Reels on Free) · <a href="https://docs.apify.com/platform/integrations/mcp" target="_blank" rel="noopener">Apify MCP server docs</a> · <a href="https://docs.apify.com/platform/integrations/claude-ai" target="_blank" rel="noopener">Apify in claude.ai</a> · <a href="https://supabase.com/docs/guides/getting-started/mcp" target="_blank" rel="noopener">Supabase MCP docs</a> · <a href="https://support.claude.com/en/articles/12512180" target="_blank" rel="noopener">Claude skills</a> · <a href="https://support.claude.com/en/articles/11175166" target="_blank" rel="noopener">Claude custom connectors</a> (free plan: one custom connector) · <a href="https://supabase.com/pricing" target="_blank" rel="noopener">Supabase pricing</a>. Prices change: check them on the day.</p>
+</div></section>
+
+<section class="sw-end">
+<div class="made">Made by @pierre.create</div>
+<p><a href="https://www.instagram.com/pierre.create/" target="_blank" rel="noopener">instagram.com/pierre.create</a></p>
+<a class="btn cta" href="https://www.instagram.com/pierre.create/" target="_blank" rel="noopener">Want us to build your content system? DM me "SYSTEM"</a>
+<p>I'll set the whole thing up for you.</p>
+</section>
+</div>
+<footer class="ft"><span>Free resource from Pierre's Content Lab</span><a href="https://www.instagram.com/pierre.create/" target="_blank" rel="noopener">@pierre.create →</a></footer>
+</div>
+<script>
+(function(){
+function copyText(t,b,lab){
+ function done(){b.textContent='Copied ✓';b.classList.add('ok');setTimeout(function(){b.textContent=lab;b.classList.remove('ok')},1600)}
+ function fb(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);try{document.execCommand('copy');done()}catch(e){window.prompt('Copy:',t)}document.body.removeChild(a)}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,fb)}else{fb()}}
+document.querySelectorAll('.cbtn').forEach(function(b){var lab=b.textContent;b.addEventListener('click',function(){copyText(b.closest('.cb').querySelector('pre').textContent,b,lab)})});
+var K='vf-done',done=[];try{done=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}
+var bs=[].slice.call(document.querySelectorAll('.sw-done'));
+function paint(){bs.forEach(function(b){var on=done.indexOf(b.dataset.s)>-1;b.classList.toggle('on',on);b.textContent=on?'Done':'Mark as done'})}
+bs.forEach(function(b){b.addEventListener('click',function(){var i=done.indexOf(b.dataset.s);if(i>-1)done.splice(i,1);else done.push(b.dataset.s);try{localStorage.setItem(K,JSON.stringify(done))}catch(e){}paint()})});
+paint();
+})();
+</script>
+</body></html>
