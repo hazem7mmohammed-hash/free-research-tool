@@ -1,0 +1,135 @@
+{
+  "name": "Viral-Video Finder (Apify + Supabase)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [1],
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Weekly Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 260]
+    },
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 440]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select handle from viral_finder.accounts where active order by handle;"
+      },
+      "id": "get-accounts",
+      "name": "Get Active Accounts",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [460, 350]
+    },
+    {
+      "parameters": {
+        "jsCode": "const handles = $input.all().map(i => i.json.handle).filter(Boolean);\nif (!handles.length) {\n  throw new Error('No active handles found in viral_finder.accounts');\n}\nreturn [{\n  json: {\n    handles,\n    apifyInput: {\n      username: handles,\n      resultsLimit: 12,\n      skipPinnedPosts: true,\n      skipTrialReels: true,\n      includeSharesCount: false,\n      includeTranscript: false,\n      includeDownloadedVideo: false\n    }\n  }\n}];"
+      },
+      "id": "build-apify-input",
+      "name": "Build Apify Input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [680, 350]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/apify~instagram-reel-scraper/run-sync-get-dataset-items?maxTotalChargeUsd=1&clean=true&fields=inputUrl,shortCode,videoPlayCount,timestamp,caption",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.APIFY_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.apifyInput) }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "run-apify",
+      "name": "Run Apify Reel Scraper",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [920, 350]
+    },
+    {
+      "parameters": {
+        "jsCode": "const handles = $('Build Apify Input').first().json.handles;\nconst grouped = Object.fromEntries(handles.map(h => [h, []]));\nconst hooks = {};\nconst ctaPrefixes = ['dm ', 'comment ', 'link in bio'];\n\nfunction extractHook(caption) {\n  if (!caption) return '';\n  const lines = caption.split(/\\r?\\n/).map(l => l.replace(/\\s+/g, ' ').trim()).filter(Boolean);\n  for (let i = 0; i < lines.length; i++) {\n    const low = lines[i].toLowerCase();\n    const isCta = ctaPrefixes.some(p => low.startsWith(p));\n    if (!isCta || i === lines.length - 1) return lines[i].slice(0, 140);\n  }\n  return '';\n}\n\nfor (const item of $input.all()) {\n  const d = item.json;\n  const code = (d.shortCode || '').trim();\n  if (!code || !d.inputUrl) continue;\n  const handle = d.inputUrl.replace(/\\?.*$/, '').replace(/\\/+$/, '').split('/').pop().replace(/^@/, '').toLowerCase();\n  if (!(handle in grouped)) continue;\n  const views = Number(d.videoPlayCount || 0);\n  const posted = String(d.timestamp || '').slice(0, 10);\n  grouped[handle].push([code, views, posted]);\n  const h = extractHook(d.caption);\n  if (h) hooks[code] = h;\n}\n\nreturn [{\n  json: {\n    groupedJson: JSON.stringify(grouped),\n    hooksJson: JSON.stringify(hooks),\n    totalReels: Object.values(grouped).reduce((a, b) => a + b.length, 0),\n    accountCount: handles.length\n  }\n}];"
+      },
+      "id": "group-and-extract",
+      "name": "Group Reels & Extract Hooks",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1160, 350]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "=select * from viral_finder.load_reels($vf${{ $json.groupedJson }}$vf$::jsonb, null);\nselect viral_finder.set_hooks($vf${{ $json.hooksJson }}$vf$::jsonb);\nselect * from viral_finder.top_outliers(10, 2, 2);"
+      },
+      "id": "load-and-rank",
+      "name": "Load & Rank in Supabase",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [1400, 350]
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all().map(i => i.json).filter(r => r.shortcode);\nconst meta = $('Group Reels & Extract Hooks').first().json;\nconst lines = [\n  `Done. ${meta.totalReels} Reels from ${meta.accountCount} accounts in Supabase. Top outliers:`,\n  '',\n  '| # | Account | Views | × median | Hook | Link |',\n  '|---:|---|---:|---:|---|---|'\n];\nrows.forEach((r, idx) => {\n  const prefix = r.is_new ? 'NEW ' : '';\n  const views = Number(r.views || 0).toLocaleString('en-US');\n  const mult = Number(r.multiple || 0).toFixed(1) + '×';\n  const hook = (r.hook || '(open the Reel)').replace(/\\|/g, '\\\\|');\n  lines.push(`| ${idx + 1} | ${prefix}@${r.handle} | ${views} | ${mult} | ${hook} | [open](${r.url}) |`);\n});\nreturn [{ json: { markdown: lines.join('\\n'), count: rows.length } }];"
+      },
+      "id": "format-report",
+      "name": "Format Markdown Report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1640, 350]
+    }
+  ],
+  "connections": {
+    "Weekly Schedule": {
+      "main": [[{ "node": "Get Active Accounts", "type": "main", "index": 0 }]]
+    },
+    "Manual Trigger": {
+      "main": [[{ "node": "Get Active Accounts", "type": "main", "index": 0 }]]
+    },
+    "Get Active Accounts": {
+      "main": [[{ "node": "Build Apify Input", "type": "main", "index": 0 }]]
+    },
+    "Build Apify Input": {
+      "main": [[{ "node": "Run Apify Reel Scraper", "type": "main", "index": 0 }]]
+    },
+    "Run Apify Reel Scraper": {
+      "main": [[{ "node": "Group Reels & Extract Hooks", "type": "main", "index": 0 }]]
+    },
+    "Group Reels & Extract Hooks": {
+      "main": [[{ "node": "Load & Rank in Supabase", "type": "main", "index": 0 }]]
+    },
+    "Load & Rank in Supabase": {
+      "main": [[{ "node": "Format Markdown Report", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

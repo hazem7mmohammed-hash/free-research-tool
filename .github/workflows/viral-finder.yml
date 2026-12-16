@@ -1,0 +1,51 @@
+name: Weekly Viral Finder
+
+on:
+  schedule:
+    # Runs every Monday at 09:00 UTC
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+    inputs:
+      handles:
+        description: "Comma-separated Instagram handles (leave blank to refresh existing accounts)"
+        required: false
+        default: ""
+      niche:
+        description: "One-line niche description (optional)"
+        required: false
+        default: ""
+      limit:
+        description: "Reels per account (24 for initial setup, 12 for weekly refresh)"
+        required: false
+        default: "12"
+      init_schema:
+        description: "Initialize viral_finder schema in Supabase first"
+        type: boolean
+        required: false
+        default: false
+
+jobs:
+  refresh-outliers:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run viral-finder pipeline
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+          HANDLES: ${{ inputs.handles }}
+          NICHE: ${{ inputs.niche }}
+        run: |
+          ARGS="--limit ${{ inputs.limit || '12' }}"
+          if [ "${{ inputs.init_schema }}" = "true" ]; then
+            ARGS="$ARGS --init-schema"
+          fi
+          python automation/viral_finder.py $ARGS
